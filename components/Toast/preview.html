@@ -1,6 +1,14 @@
-<!-- @dsCard group="Feedback" height=290 -->
+<!-- @dsCard group="Feedback" height=420 subtitle="Hover a toast · close it with × · Mostrar de nuevo brings them back" -->
 <div id="root"></div>
 <script>
 var h = React.createElement, T = window.TRI;
-ReactDOM.createRoot(document.getElementById('root')).render(h('div',{className:'tri-col'}, h(T.Toast,{tone:'success',title:'Toast Title Success'},'Toast text'), h(T.Toast,{tone:'info',title:'Toast Informative'},'Toast text'), h(T.Toast,{tone:'error',title:'Toast Error'},'Toast text')));
+function Demo() {
+  var k = React.useState(0);
+  return h('div', { className: 'tri-col', key: k[0] },
+    h(T.Toast, { tone: 'success', title: 'Toast Title Success', actionLabel: 'Ver detalle', actionHref: '#', dismissible: true }, 'Toast text'),
+    h(T.Toast, { tone: 'info', title: 'Toast Informative', dismissible: true }, 'Toast text'),
+    h(T.Toast, { tone: 'error', title: 'Toast Error', actionLabel: 'Reintentar', onAction: function () {}, dismissible: true }, 'Toast text'),
+    h('div', null, h(T.Button, { variant: 'outline', size: 'sm', arrows: false, onClick: function () { k[1](k[0] + 1); } }, 'Mostrar de nuevo')));
+}
+ReactDOM.createRoot(document.getElementById('root')).render(h(Demo));
 </script>

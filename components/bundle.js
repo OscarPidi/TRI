@@ -9,6 +9,7 @@
     "arrow-right": "M5 12h14M13 6l6 6-6 6",
     check: "M5 12l5 5 9-10",
     close: "M6 6l12 12M18 6L6 18",
+    alert: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 8v5M12 16h.01",
     search: "M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4-4",
     filter: "M4 6h16M7 12h10M10 18h4",
     calendar: "M4 6h16v14H4zM4 10h16M8 3v4M16 3v4",
@@ -84,11 +85,28 @@
       p.children || "Filtro", h(Icon, { name: "filter", small: true }));
   }
 
+  // Optional action (a link with actionHref, else a button with onAction) and a close button.
+  // Closing hides the toast unless `open` is controlled by the parent.
   function Toast(p) {
     var t = p.tone || "info";
+    var o = React.useState(true), open = p.open !== undefined ? p.open : o[0];
+    if (!open) return null;
+    var dismissible = p.dismissible || !!p.onClose;
+    function close() { if (p.open === undefined) o[1](false); if (p.onClose) p.onClose(); }
+    var action = null;
+    if (p.actionLabel) {
+      action = p.actionHref
+        ? h("a", { className: "tri-toast__action", href: p.actionHref, onClick: p.onAction }, p.actionLabel)
+        : h("button", { type: "button", className: "tri-toast__action", onClick: p.onAction }, p.actionLabel);
+    }
     return h("div", { role: t === "error" ? "alert" : "status", className: cx("tri-toast", "tri-toast--" + t) },
-      h(Icon, { name: t === "error" ? "close" : "check" }),
-      h("div", null, h("div", { className: "tri-toast__title" }, p.title), p.children ? h("div", { className: "tri-toast__text" }, p.children) : null));
+      h("span", { className: "tri-toast__status" }, h(Icon, { name: t === "error" ? "alert" : "check" })),
+      h("div", { className: "tri-toast__body" },
+        h("div", { className: "tri-toast__title" }, p.title),
+        p.children ? h("div", { className: "tri-toast__text" }, p.children) : null,
+        action),
+      dismissible ? h("button", { type: "button", className: "tri-toast__close", "aria-label": p.closeLabel || "Cerrar", onClick: close },
+        h(Icon, { name: "close", small: true })) : null);
   }
 
   function EventCard(p) {

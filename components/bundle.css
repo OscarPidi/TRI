@@ -58,13 +58,22 @@ body { background: var(--surface); color: var(--ink); font-family: var(--font-sa
 .tri-filter[aria-pressed="true"] .tri-ico { color: var(--primary-70); }
 
 /* Toast */
-.tri-toast { display: flex; gap: var(--space-3); align-items: flex-start; width: 320px; max-width: 100%; padding: var(--space-3) var(--space-4); background: var(--surface-overlay); border-radius: var(--radius-md); border-left: 4px solid var(--neutral-50); box-sizing: border-box; color: var(--ink); }
+.tri-toast { display: flex; gap: var(--space-3); align-items: flex-start; width: 340px; max-width: 100%; padding: var(--space-3) var(--space-4); background: var(--surface-overlay); border-radius: var(--radius-md); border-left: 4px solid var(--neutral-50); box-sizing: border-box; color: var(--ink); transition: background-color .15s ease; }
+.tri-toast:hover { background: var(--neutral-50); } /* hover lifts one neutral step; white text stays 4.6:1 */
+.tri-toast--info { border-left-color: var(--neutral-70); }
 .tri-toast--success { border-left-color: var(--positive); }
-.tri-toast--success .tri-ico { color: var(--success-60); }
 .tri-toast--error { border-left-color: var(--danger); }
-.tri-toast--error .tri-ico { color: var(--primary-90); }
+.tri-toast__status { display: flex; padding-top: 2px; }
+.tri-toast--success .tri-toast__status { color: var(--success-60); }
+.tri-toast--error .tri-toast__status { color: var(--primary-90); }
+.tri-toast__body { flex: 1; min-width: 0; }
 .tri-toast__title { font-size: 16px; line-height: 24px; font-weight: 600; letter-spacing: 0.1px; }
 .tri-toast__text { font-size: 14px; line-height: 20px; letter-spacing: 0.25px; }
+.tri-toast__action { display: inline-block; margin-top: var(--space-1); padding: 0; background: none; border: 0; color: var(--ink); font: 600 14px/20px var(--font-sans); letter-spacing: 0.1px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.tri-toast__action:hover { text-decoration-thickness: 2px; }
+.tri-toast__close { flex: none; display: grid; place-items: center; width: 32px; height: 32px; margin: -4px -8px 0 0; padding: 0; background: none; border: 0; border-radius: var(--radius-md); color: var(--ink); cursor: pointer; }
+.tri-toast__close:hover { background: var(--neutral-60); }
+.tri-toast__action:focus-visible, .tri-toast__close:focus-visible { outline: 2px solid var(--white); outline-offset: 2px; }
 
 /* Event card */
 .tri-card { width: 280px; max-width: 100%; display: flex; flex-direction: column; gap: var(--space-2); color: var(--ink); }
