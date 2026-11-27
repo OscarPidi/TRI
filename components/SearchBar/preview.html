@@ -1,0 +1,6 @@
+<!-- @dsCard group="Navigation" height=90 -->
+<div id="root"></div>
+<script>
+var h = React.createElement, T = window.TRI;
+ReactDOM.createRoot(document.getElementById('root')).render(h('div',{className:'tri-row'}, h(T.SearchBar,null), h(T.SearchBar,{defaultValue:'Word'})));
+</script>

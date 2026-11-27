@@ -1,0 +1,15 @@
+<!-- @dsCard group="Navigation" height=100 subtitle="Click a tab to select it" -->
+<div id="root"></div>
+<script>
+var h = React.createElement, T = window.TRI;
+ReactDOM.createRoot(document.getElementById('root')).render(
+  h('div', { className: 'tri-row' },
+    h(T.BottomNav, { defaultActive: 'Inicio', items: [
+      { label: 'Inicio', icon: 'home' },
+      { label: 'Actividades', icon: 'activity' },
+      { label: 'Meetup', icon: 'users' },
+      { label: 'Perfil', icon: 'user' },
+      { label: 'Planes', icon: 'list' }
+    ] }))
+);
+</script>

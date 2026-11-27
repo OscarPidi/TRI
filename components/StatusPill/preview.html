@@ -1,0 +1,6 @@
+<!-- @dsCard group="Status" height=90 -->
+<div id="root"></div>
+<script>
+var h = React.createElement, T = window.TRI;
+ReactDOM.createRoot(document.getElementById('root')).render(h('div',{className:'tri-row'}, h(T.StatusPill,null,'Status'), h(T.StatusPill,{status:'inactive'},'Inactive'), h(T.StatusPill,{selected:true},'Status')));
+</script>

@@ -1,0 +1,8 @@
+<!-- @dsCard group="Actions" height=220 -->
+<div id="root"></div>
+<script>
+var h = React.createElement, T = window.TRI;
+ReactDOM.createRoot(document.getElementById('root')).render(h('div',{className:'tri-col'},
+  h('div',{className:'tri-row'}, h(T.Button,null,'Button'), h(T.Button,{variant:'outline'},'Button'), h(T.Button,{disabled:true},'Button')),
+  h('div',{className:'tri-row'}, h(T.Button,{size:'md'},'Button'), h(T.Button,{size:'md',variant:'tonal'},'Button'), h(T.Button,{size:'sm'},'Button'), h(T.Button,{size:'sm',variant:'outline'},'Button'))));
+</script>

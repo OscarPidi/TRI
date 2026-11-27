@@ -1,0 +1,39 @@
+<!-- @dsCard height=288 -->
+<style>
+  html, body { margin: 0; }
+  .cover { position: relative; width: 960px; height: 288px; background: var(--surface); overflow: hidden; }
+  .cover svg { position: absolute; left: 0; top: 0; }
+  .brand { fill: var(--brand); }
+  .accent { fill: var(--accent); }
+  .positive { fill: var(--positive); }
+  .tint { fill: var(--secondary-99); }
+  .blk { rx: var(--radius-md); }
+  .chev { fill: none; stroke: var(--white); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+  .text { position: absolute; left: 40px; bottom: 40px; max-width: 420px; }
+  .name { font-family: var(--font-sans); font-weight: 700; font-size: 120px; line-height: .92; letter-spacing: -2px; color: var(--ink); margin: 0; }
+  .tag { margin: 12px 0 0; font: 400 14px/20px var(--font-sans); letter-spacing: .25px; color: var(--ink-muted); }
+</style>
+<div class="cover">
+  <!--
+    blocks: brand (primary-60) 232×304 tall slab bleeding off the top; accent (secondary-60) 224×136; positive (success-50) 104×128; tint (secondary-99) 104×128. Corners radius-md.
+    arrangement: one tall red slab with satellites to its right, top edge bleeding, gaps of space-2 (8px).
+    pattern: forward chevrons, from the → arrow every TRI button and input carries — the brand's "keep moving" motif; four chevrons at a 32px (space-8) pitch, white on the red slab.
+    scales: space-2 gaps, space-8 chevron pitch, radius-md corners.
+  -->
+  <svg width="960" height="288" viewBox="0 0 960 288" aria-hidden="true">
+    <rect class="brand blk" x="488" y="-16" width="232" height="296"/>
+    <rect class="accent blk" x="728" y="-16" width="232" height="144"/>
+    <rect class="positive blk" x="728" y="136" width="108" height="144"/>
+    <rect class="tint blk" x="844" y="136" width="116" height="144"/>
+    <g transform="translate(536 196)">
+      <path class="chev" d="M0 -24 L20 0 L0 24"/>
+      <path class="chev" d="M32 -24 L52 0 L32 24"/>
+      <path class="chev" d="M64 -24 L84 0 L64 24"/>
+      <path class="chev" d="M96 -24 L116 0 L96 24"/>
+    </g>
+  </svg>
+  <div class="text">
+    <h1 class="name">TRI</h1>
+    <p class="tag">Dark, athletic UI for the Forever Tri community.</p>
+  </div>
+</div>

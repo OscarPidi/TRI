@@ -1,0 +1,6 @@
+<!-- @dsCard group="Feedback" height=290 -->
+<div id="root"></div>
+<script>
+var h = React.createElement, T = window.TRI;
+ReactDOM.createRoot(document.getElementById('root')).render(h('div',{className:'tri-col'}, h(T.Toast,{tone:'success',title:'Toast Title Success'},'Toast text'), h(T.Toast,{tone:'info',title:'Toast Informative'},'Toast text'), h(T.Toast,{tone:'error',title:'Toast Error'},'Toast text')));
+</script>

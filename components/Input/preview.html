@@ -1,0 +1,10 @@
+<!-- @dsCard group="Forms" height=330 subtitle="Initial · Focus · Filled · Error — click a field to try it" -->
+<div id="root"></div>
+<script>
+var h = React.createElement, T = window.TRI;
+ReactDOM.createRoot(document.getElementById('root')).render(h('div',{className:'tri-col'},
+  h(T.Input,{label:'Input Text',hint:'Input Text'}),
+  h(T.Input,{label:'Input Text',focused:true,hint:'Input Text'}),
+  h(T.Input,{label:'Input Text',defaultValue:'Answered',hint:'Input Text'}),
+  h(T.Input,{label:'Input Text',defaultValue:'Answered',error:true,hint:'Input Text'})));
+</script>

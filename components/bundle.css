@@ -1,0 +1,97 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Raleway:wght@500;600&display=swap");
+
+body { background: var(--surface); color: var(--ink); font-family: var(--font-sans); margin: 0; }
+.tri-row { display: flex; flex-wrap: wrap; gap: var(--space-4); align-items: center; padding: var(--space-4); }
+.tri-col { display: flex; flex-direction: column; gap: var(--space-4); padding: var(--space-4); }
+.tri-ico { width: 20px; height: 20px; flex: none; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.tri-ico-sm { width: 16px; height: 16px; }
+
+/* Button */
+.tri-btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); border: 2px solid transparent; border-radius: var(--radius-md); font-family: var(--font-sans); font-weight: 600; letter-spacing: 0.1px; cursor: pointer; padding: 0 var(--space-4); box-sizing: border-box; }
+.tri-btn--lg { height: var(--control-lg); font-size: 16px; min-width: 160px; }
+.tri-btn--md { height: var(--control-md); font-size: 14px; min-width: 140px; }
+.tri-btn--sm { height: var(--control-sm); font-size: 12px; min-width: 120px; padding: 0 var(--space-3); }
+.tri-btn--filled { background: var(--brand); color: var(--ink); }
+.tri-btn--filled:hover { background: var(--primary-50); }
+.tri-btn--filled:active { background: var(--primary-40); }
+.tri-btn--outline { background: transparent; color: var(--ink); border-color: var(--white); }
+.tri-btn--outline:hover { background: var(--surface-raised); }
+.tri-btn--tonal { background: var(--surface-raised); color: var(--ink); border-color: var(--white); }
+.tri-btn:disabled { background: var(--neutral-60); color: var(--ink); border-color: transparent; cursor: not-allowed; }
+.tri-btn:focus-visible { outline: 2px solid var(--white); outline-offset: 2px; }
+
+/* Input */
+.tri-field { display: flex; flex-direction: column; gap: var(--space-1); width: 320px; max-width: 100%; }
+/* Views match Figma's Input board: Initial · Focus · Filled · Error. No border except on error. */
+.tri-input { display: flex; align-items: center; gap: var(--space-2); height: var(--control-lg); padding: 0 var(--space-4); background: var(--surface-raised); border: 1px solid transparent; border-radius: var(--radius-md); box-sizing: border-box; color: var(--ink); cursor: text; }
+.tri-input__body { flex: 1; display: flex; flex-direction: column; justify-content: center; min-width: 0; }
+.tri-input__label { font-size: 12px; line-height: 16px; letter-spacing: 0.5px; color: var(--neutral-60); }
+.tri-input input { width: 100%; background: none; border: 0; outline: 0; color: var(--ink); font: 400 16px/24px var(--font-sans); letter-spacing: 0.5px; padding: 0; caret-color: var(--brand); }
+.tri-input input::placeholder { color: var(--ink); opacity: 1; }
+.tri-input--filled input { color: var(--neutral-80); }
+.tri-input--error { border-color: var(--danger); color: var(--danger); }
+.tri-input--error .tri-input__label, .tri-input--error input { color: var(--danger); }
+.tri-input--error input::placeholder { color: var(--danger); }
+.tri-field__hint { font-size: 12px; line-height: 16px; letter-spacing: 0.4px; color: var(--neutral-90); }
+.tri-field--initial .tri-field__hint { color: var(--ink-muted); }
+
+/* Radio / Checkbox */
+.tri-choice { display: inline-flex; align-items: center; gap: var(--space-2); font-size: 14px; line-height: 20px; color: var(--ink); cursor: pointer; }
+.tri-choice input { appearance: none; margin: 0; width: 20px; height: 20px; border: 2px solid var(--white); box-sizing: border-box; display: grid; place-content: center; cursor: pointer; }
+.tri-choice input[type="radio"] { border-radius: 50%; }
+.tri-choice input[type="radio"]:checked { border-color: var(--brand); }
+.tri-choice input[type="radio"]:checked::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--brand); }
+.tri-choice input[type="checkbox"] { border-radius: var(--radius-sm); }
+.tri-choice input[type="checkbox"]:checked { background: var(--brand); border-color: var(--brand); }
+.tri-choice input[type="checkbox"]:checked::before { content: ""; width: 10px; height: 5px; border-left: 2px solid var(--white); border-bottom: 2px solid var(--white); transform: rotate(-45deg) translate(1px, -1px); }
+.tri-choice input:focus-visible { outline: 2px solid var(--white); outline-offset: 2px; }
+
+/* Status pill */
+.tri-pill { display: inline-flex; align-items: center; gap: var(--space-1); height: 28px; padding: 0 var(--space-3); border-radius: var(--radius-pill); background: var(--neutral-30); color: var(--ink); font-size: 12px; font-weight: 500; letter-spacing: 0.5px; border: 1px solid transparent; box-sizing: border-box; }
+.tri-pill__dot { width: 8px; height: 8px; border-radius: 50%; background: var(--positive); }
+.tri-pill--inactive .tri-pill__dot { background: var(--accent); }
+.tri-pill--selected { background: var(--primary-10); border-color: var(--brand); }
+
+/* Filter chip */
+.tri-filter { display: inline-flex; align-items: center; gap: var(--space-2); height: var(--control-sm); padding: 0 var(--space-3); border-radius: var(--radius-md); background: var(--surface); border: 1px solid var(--border); color: var(--ink); font: 500 14px/20px var(--font-sans); cursor: pointer; }
+.tri-filter[aria-pressed="true"] { background: var(--primary-10); border-color: var(--brand); }
+.tri-filter[aria-pressed="true"] .tri-ico { color: var(--primary-70); }
+
+/* Toast */
+.tri-toast { display: flex; gap: var(--space-3); align-items: flex-start; width: 320px; max-width: 100%; padding: var(--space-3) var(--space-4); background: var(--surface-overlay); border-radius: var(--radius-md); border-left: 4px solid var(--neutral-50); box-sizing: border-box; color: var(--ink); }
+.tri-toast--success { border-left-color: var(--positive); }
+.tri-toast--success .tri-ico { color: var(--success-60); }
+.tri-toast--error { border-left-color: var(--danger); }
+.tri-toast--error .tri-ico { color: var(--primary-90); }
+.tri-toast__title { font-size: 16px; line-height: 24px; font-weight: 600; letter-spacing: 0.1px; }
+.tri-toast__text { font-size: 14px; line-height: 20px; letter-spacing: 0.25px; }
+
+/* Event card */
+.tri-card { width: 280px; max-width: 100%; display: flex; flex-direction: column; gap: var(--space-2); color: var(--ink); }
+.tri-card__media { position: relative; height: 150px; border-radius: var(--radius-lg); overflow: hidden; background: var(--surface-raised); }
+.tri-card__media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.tri-card__badge { position: absolute; top: var(--space-2); right: var(--space-2); display: inline-flex; align-items: center; gap: var(--space-1); padding: 2px var(--space-2); border-radius: var(--radius-pill); background: var(--surface-overlay); font-size: 12px; font-weight: 500; }
+.tri-card__badge::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--positive); }
+.tri-card__title { font-size: 20px; line-height: 28px; font-weight: 700; margin: var(--space-1) 0 0; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.tri-card__meta { display: flex; align-items: center; gap: var(--space-2); font-size: 12px; line-height: 16px; color: var(--ink-muted); }
+.tri-card__tags { display: flex; gap: var(--space-2); flex-wrap: wrap; }
+.tri-tag { display: inline-flex; align-items: center; gap: var(--space-1); height: 24px; padding: 0 var(--space-2); border-radius: var(--radius-sm); border: 1px solid var(--brand); background: var(--primary-10); font-size: 12px; font-weight: 500; }
+
+/* Search bar */
+.tri-search { display: flex; align-items: center; gap: var(--space-2); width: 280px; max-width: 100%; height: var(--control-md); padding: 0 var(--space-3); background: var(--surface-raised); border: 1px solid transparent; border-radius: var(--radius-md); box-sizing: border-box; color: var(--ink); }
+.tri-search:focus-within { border-color: var(--brand); }
+.tri-search input { flex: 1; background: none; border: 0; outline: 0; color: inherit; font: 400 14px/20px var(--font-sans); }
+.tri-search input::placeholder { color: var(--ink-muted); }
+
+/* Nav item */
+.tri-nav { display: flex; flex-direction: column; gap: var(--space-1); width: 220px; padding: var(--space-3); background: var(--surface); }
+.tri-navitem { display: flex; align-items: center; gap: var(--space-3); height: var(--control-md); padding: 0 var(--space-3); border-radius: var(--radius-md); color: var(--ink-muted); font: 500 14px/20px var(--font-sans); background: none; border: 0; cursor: pointer; text-align: left; }
+.tri-navitem:hover { color: var(--ink); }
+.tri-navitem[aria-current="page"] { background: var(--surface-raised); color: var(--ink); }
+.tri-navitem[aria-current="page"] .tri-ico { color: var(--primary-70); }
+
+/* Bottom nav */
+.tri-bottomnav { display: flex; justify-content: space-around; width: 360px; max-width: 100%; padding: var(--space-2) 0; background: var(--surface-raised); border-radius: var(--radius-md); }
+.tri-bottomnav__item { display: flex; flex-direction: column; align-items: center; gap: 2px; color: var(--ink-muted); background: none; border: 0; cursor: pointer; font: 500 11px/16px var(--font-sans); letter-spacing: 0.5px; padding: var(--space-1) var(--space-2); }
+.tri-bottomnav__item[aria-current="page"] { color: var(--ink); }
+.tri-bottomnav__item[aria-current="page"] .tri-ico { color: var(--primary-70); }
