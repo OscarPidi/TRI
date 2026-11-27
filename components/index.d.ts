@@ -11,3 +11,4 @@ export interface SearchBarProps { placeholder?: string; value?: string; defaultV
 export interface NavItemProps { icon?: string; active?: boolean; onClick?: () => void; children: string; }
 export interface BottomNavProps { items: { label: string; icon?: string; onClick?: () => void }[]; active?: string; defaultActive?: string; onChange?: (label: string) => void; label?: string; }
 export interface NavListProps { items: { label: string; icon?: string; onClick?: () => void }[]; active?: string; defaultActive?: string; onChange?: (label: string) => void; label?: string; }
+export interface AccordionCardProps { title: string; subtitle?: string; icon?: 'calendar' | 'clock' | 'pin' | 'bike' | 'run' | 'users' | 'list' | 'activity' | 'user' | 'home' | string; defaultOpen?: boolean; open?: boolean; onToggle?: (open: boolean) => void; disabled?: boolean; children?: any; }

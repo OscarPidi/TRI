@@ -1,0 +1,15 @@
+<!-- @dsCard group="Content" height=380 subtitle="Click a header to expand or collapse" -->
+<div id="root"></div>
+<script>
+var h = React.createElement, T = window.TRI;
+ReactDOM.createRoot(document.getElementById('root')).render(
+  h('div', { className: 'tri-col' },
+    h('div', { className: 'tri-acc-group' },
+      h(T.AccordionCard, { icon: 'calendar', title: 'Detalles del meetup', subtitle: '1 Sep 2022 | 4:00 a.m.', defaultOpen: true },
+        'Salida desde el parque principal. Ritmo moderado, 30 Km en grupo con paradas de hidratación cada 10 Km.'),
+      h(T.AccordionCard, { icon: 'pin', title: 'Punto de encuentro', subtitle: 'Bogotá' },
+        'Entrada norte del parque. Llega 15 minutos antes para el calentamiento.'),
+      h(T.AccordionCard, { icon: 'bike', title: 'Equipo requerido' },
+        'Bicicleta de ruta, casco, luces delanteras y traseras, y dos caramañolas.'),
+      h(T.AccordionCard, { icon: 'clock', title: 'Inscripciones cerradas', subtitle: 'Disponible pronto', disabled: true }, ''))));
+</script>

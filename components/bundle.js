@@ -1,4 +1,4 @@
-/* @ds-bundle: {"format":4,"namespace":"TRI","components":[{"name":"Button"},{"name":"Input"},{"name":"Radio"},{"name":"Checkbox"},{"name":"StatusPill"},{"name":"FilterChip"},{"name":"Toast"},{"name":"EventCard"},{"name":"SearchBar"},{"name":"NavItem"},{"name":"BottomNav"}]} */
+/* @ds-bundle: {"format":4,"namespace":"TRI","components":[{"name":"Button"},{"name":"Input"},{"name":"Radio"},{"name":"Checkbox"},{"name":"StatusPill"},{"name":"FilterChip"},{"name":"Toast"},{"name":"EventCard"},{"name":"AccordionCard"},{"name":"SearchBar"},{"name":"NavItem"},{"name":"BottomNav"}]} */
 (function () {
   var React = window.React;
   var h = React.createElement;
@@ -10,6 +10,8 @@
     check: "M5 12l5 5 9-10",
     close: "M6 6l12 12M18 6L6 18",
     alert: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 8v5M12 16h.01",
+    "chevron-down": "M6 9l6 6 6-6",
+    clock: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3 2",
     search: "M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4-4",
     filter: "M4 6h16M7 12h10M10 18h4",
     calendar: "M4 6h16v14H4zM4 10h16M8 3v4M16 3v4",
@@ -122,6 +124,30 @@
       })) : null);
   }
 
+  // Collapsible card: the header is one button (aria-expanded) with optional leading icon,
+  // title, subtitle and a chevron that turns when open. Uncontrolled via defaultOpen,
+  // controlled via open + onToggle.
+  function AccordionCard(p) {
+    var st = React.useState(!!p.defaultOpen);
+    var open = p.open !== undefined ? p.open : st[0];
+    var id = React.useId ? React.useId() : "tri-acc";
+    function toggle() {
+      if (p.disabled) return;
+      if (p.open === undefined) st[1](!open);
+      if (p.onToggle) p.onToggle(!open);
+    }
+    return h("section", { className: cx("tri-acc", open && "tri-acc--open", p.disabled && "tri-acc--disabled") },
+      h("h3", { className: "tri-acc__heading" },
+        h("button", { type: "button", className: "tri-acc__header", "aria-expanded": open ? "true" : "false", "aria-controls": id + "-panel", id: id + "-header", disabled: p.disabled, onClick: toggle },
+          p.icon ? h("span", { className: "tri-acc__icon" }, h(Icon, { name: p.icon })) : null,
+          h("span", { className: "tri-acc__titles" },
+            h("span", { className: "tri-acc__title" }, p.title),
+            p.subtitle ? h("span", { className: "tri-acc__subtitle" }, p.subtitle) : null),
+          h("span", { className: "tri-acc__chevron" }, h(Icon, { name: "chevron-down" })))),
+      h("div", { className: "tri-acc__panel", id: id + "-panel", role: "region", "aria-labelledby": id + "-header", hidden: open ? undefined : true },
+        h("div", { className: "tri-acc__content" }, p.children)));
+  }
+
   function SearchBar(p) {
     return h("label", { className: "tri-search" }, h(Icon, { name: "search" }),
       h("input", { type: "search", placeholder: p.placeholder || "Search", value: p.value, defaultValue: p.defaultValue, onChange: p.onChange, "aria-label": p.placeholder || "Search" }));
@@ -164,5 +190,5 @@
     }));
   }
 
-  window.TRI = { Button: Button, Input: Input, Radio: Radio, Checkbox: Checkbox, StatusPill: StatusPill, FilterChip: FilterChip, Toast: Toast, EventCard: EventCard, SearchBar: SearchBar, NavItem: NavItem, NavList: NavList, BottomNav: BottomNav, Icon: Icon };
+  window.TRI = { Button: Button, Input: Input, Radio: Radio, Checkbox: Checkbox, StatusPill: StatusPill, FilterChip: FilterChip, Toast: Toast, EventCard: EventCard, AccordionCard: AccordionCard, SearchBar: SearchBar, NavItem: NavItem, NavList: NavList, BottomNav: BottomNav, Icon: Icon };
 })();
